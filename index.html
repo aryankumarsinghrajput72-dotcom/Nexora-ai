@@ -1,1 +1,282 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI - Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b40}
+.logo{font-size:25px;font-weight:bold;color:#8c75ff}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:55px 15px 30px}
+.hero h1{font-size:clamp(32px,7vw,55px);margin:0}
+.hero h1 span{color:#947cff}
+.hero p{color:#aab0c5;line-height:1.6}
+.panel{max-width:720px;margin:25px auto;padding:25px;background:#11172a;border:1px solid #303955;border-radius:18px}
+label{display:block;margin:17px 0 8px;color:#cbd0e3}
+textarea,select,input{width:100%;padding:14px;border-radius:10px;border:1px solid #343d5b;background:#090e1d;color:white;font-size:15px}
+textarea{height:120px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;padding:16px;border:0;border-radius:11px;background:linear-gradient(100deg,#7357ff,#b14dff);color:white;font-size:16px;font-weight:bold;margin-top:22px}
+.result{margin-top:20px;padding:16px;background:#090e1d;border-radius:10px;display:none;line-height:1.7}
+.note{font-size:12px;color:#929bb5;text-align:center;margin-top:15px}
+section.info{max-width:850px;margin:50px auto;padding:20px;text-align:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:#11172a;border:1px solid #29334e;border-radius:12px;padding:20px}
+.feature p{font-size:13px;color:#aab0c5}
+footer{text-align:center;color:#8790aa;padding:30px;border-top:1px solid #252b40}
+@media(max-width:600px){header{padding:17px}.grid,.features{grid-template-columns:1fr}nav a{margin-left:8px;font-size:12px}.panel{margin:15px;padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NEXORA AI</div>
+<nav><a href="#studio">Studio</a><a href="#features">Features</a></nav>
+</header>
+
+<div class="hero">
+<h1>Create Videos with <span>AI</span></h1>
+<p>Turn your imagination into animated stories.<br>One prompt. Endless possibilities.</p>
+</div>
+
+<div class="panel" id="studio">
+<h2>🎬 AI Video Studio</h2>
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe the story or scene you want to create..."></textarea>
+
+<div class="grid">
+<div>
+<label>Animation Style</label>
+<select id="style">
+<option>3D Animation</option>
+<option>2D Cartoon</option>
+<option>Stickman</option>
+<option>Anime</option>
+<option>Realistic</option>
+<option>Pixar-style 3D</option>
+</select>
+</div>
+<div>
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+</div>
+<div>
+<label>Aspect Ratio</label>
+<select id="ratio">
+<option>9:16 Portrait</option>
+<option>16:9 Landscape</option>
+<option>1:1 Square</option>
+</select>
+</div>
+<div>
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Hinglish</option>
+</select>
+</div>
+</div>
+
+<button onclick="generate()">Generate Scene Plan ✨</button>
+<div class="result" id="result"></div>
+<p class="note">This demo creates a scene plan only. AI video rendering is not connected yet.</p>
+</div>
+
+<section class="info" id="features">
+<h2>Explore NEXORA AI</h2>
+<div class="features">
+<div class="feature"><h3>🎨 Multiple Styles</h3><p>Choose from 2D, 3D, anime and more.</p></div>
+<div class="feature"><h3>🎬 Story Creation</h3><p>Turn your ideas into scene plans.</p></div>
+<div class="feature"><h3>🌍 Easy Studio</h3><p>A simple workspace for creators.</p></div>
+</div>
+</section>
+
+<footer>© 2026 NEXORA AI · Create Beyond Imagination</footer>
+
+<script>
+function generate(){
+let prompt=document.getElementById('prompt').value.trim();
+let style=document.getElementById('style').value;
+let duration=document.getElementById('duration').value;
+let ratio=document.getElementById('ratio').value;
+let language=document.getElementById('language').value;
+let result=document.getElementById('result');
+
+if(!prompt){alert('Please describe your video first!');return;}
+
+let scenes=[
+'Opening shot: Introduce the world and main character.',
+'Scene 2: Show the main character and establish the story.',
+'Scene 3: A new event creates a challenge.',
+'Scene 4: The character reacts and takes action.',
+'Scene 5: Build toward the main moment.',
+'Final scene: Resolve the story with a memorable ending.'
+];
+
+result.style.display='block';
+result.innerHTML='<h3>✨ Your Scene Plan</h3>'+
+'<b>Story:</b> '+escapeHTML(prompt)+'<br>'+
+'<b>Style:</b> '+style+'<br>'+
+'<b>Duration:</b> '+duration+'<br>'+
+'<b>Format:</b> '+ratio+'<br>'+
+'<b>Language:</b> '+language+'<hr>'+
+scenes.map((s,i)=>'<p><b>'+s+'</b></p>').join('')+
+'<p class="note">Demo only — connect an AI video service to render actual video.</p>';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI - Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b40}
+.logo{font-size:25px;font-weight:bold;color:#8c75ff}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:55px 15px 30px}
+.hero h1{font-size:clamp(32px,7vw,55px);margin:0}
+.hero h1 span{color:#947cff}
+.hero p{color:#aab0c5;line-height:1.6}
+.panel{max-width:720px;margin:25px auto;padding:25px;background:#11172a;border:1px solid #303955;border-radius:18px}
+label{display:block;margin:17px 0 8px;color:#cbd0e3}
+textarea,select,input{width:100%;padding:14px;border-radius:10px;border:1px solid #343d5b;background:#090e1d;color:white;font-size:15px}
+textarea{height:120px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;padding:16px;border:0;border-radius:11px;background:linear-gradient(100deg,#7357ff,#b14dff);color:white;font-size:16px;font-weight:bold;margin-top:22px}
+.result{margin-top:20px;padding:16px;background:#090e1d;border-radius:10px;display:none;line-height:1.7}
+.note{font-size:12px;color:#929bb5;text-align:center;margin-top:15px}
+section.info{max-width:850px;margin:50px auto;padding:20px;text-align:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:#11172a;border:1px solid #29334e;border-radius:12px;padding:20px}
+.feature p{font-size:13px;color:#aab0c5}
+footer{text-align:center;color:#8790aa;padding:30px;border-top:1px solid #252b40}
+@media(max-width:600px){header{padding:17px}.grid,.features{grid-template-columns:1fr}nav a{margin-left:8px;font-size:12px}.panel{margin:15px;padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NEXORA AI</div>
+<nav><a href="#studio">Studio</a><a href="#features">Features</a></nav>
+</header>
+
+<div class="hero">
+<h1>Create Videos with <span>AI</span></h1>
+<p>Turn your imagination into animated stories.<br>One prompt. Endless possibilities.</p>
+</div>
+
+<div class="panel" id="studio">
+<h2>🎬 AI Video Studio</h2>
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe the story or scene you want to create..."></textarea>
+
+<div class="grid">
+<div>
+<label>Animation Style</label>
+<select id="style">
+<option>3D Animation</option>
+<option>2D Cartoon</option>
+<option>Stickman</option>
+<option>Anime</option>
+<option>Realistic</option>
+<option>Pixar-style 3D</option>
+</select>
+</div>
+<div>
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+</div>
+<div>
+<label>Aspect Ratio</label>
+<select id="ratio">
+<option>9:16 Portrait</option>
+<option>16:9 Landscape</option>
+<option>1:1 Square</option>
+</select>
+</div>
+<div>
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+<option>Hinglish</option>
+</select>
+</div>
+</div>
+
+<button onclick="generate()">Generate Scene Plan ✨</button>
+<div class="result" id="result"></div>
+<p class="note">This demo creates a scene plan only. AI video rendering is not connected yet.</p>
+</div>
+
+<section class="info" id="features">
+<h2>Explore NEXORA AI</h2>
+<div class="features">
+<div class="feature"><h3>🎨 Multiple Styles</h3><p>Choose from 2D, 3D, anime and more.</p></div>
+<div class="feature"><h3>🎬 Story Creation</h3><p>Turn your ideas into scene plans.</p></div>
+<div class="feature"><h3>🌍 Easy Studio</h3><p>A simple workspace for creators.</p></div>
+</div>
+</section>
+
+<footer>© 2026 NEXORA AI · Create Beyond Imagination</footer>
+
+<script>
+function generate(){
+let prompt=document.getElementById('prompt').value.trim();
+let style=document.getElementById('style').value;
+let duration=document.getElementById('duration').value;
+let ratio=document.getElementById('ratio').value;
+let language=document.getElementById('language').value;
+let result=document.getElementById('result');
+
+if(!prompt){alert('Please describe your video first!');return;}
+
+let scenes=[
+'Opening shot: Introduce the world and main character.',
+'Scene 2: Show the main character and establish the story.',
+'Scene 3: A new event creates a challenge.',
+'Scene 4: The character reacts and takes action.',
+'Scene 5: Build toward the main moment.',
+'Final scene: Resolve the story with a memorable ending.'
+];
+
+result.style.display='block';
+result.innerHTML='<h3>✨ Your Scene Plan</h3>'+
+'<b>Story:</b> '+escapeHTML(prompt)+'<br>'+
+'<b>Style:</b> '+style+'<br>'+
+'<b>Duration:</b> '+duration+'<br>'+
+'<b>Format:</b> '+ratio+'<br>'+
+'<b>Language:</b> '+language+'<hr>'+
+scenes.map((s,i)=>'<p><b>'+s+'</b></p>').join('')+
+'<p class="note">Demo only — connect an AI video service to render actual video.</p>';
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+</body>
+</html>
